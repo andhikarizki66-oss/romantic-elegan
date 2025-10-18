@@ -1,0 +1,54 @@
+const questions = [
+  "Apakah kamu percaya bahwa cinta kita bisa melewati waktu?",
+  "Jika aku berubah, apakah kamu masih bisa mencintaiku sepenuhnya?",
+  "Apakah kamu merasa aku adalah rumah bagimu?",
+  "Apakah kamu yakin kita diciptakan untuk saling melengkapi?",
+  "Kalau jarak memisahkan kita, apakah hatimu tetap di sisiku?",
+  "Apakah kamu percaya bahwa setiap cinta sejati butuh perjuangan?",
+  "Apakah kamu masih mau bertahan saat semuanya terasa berat?",
+  "Kalau aku kehilangan arah, apakah kamu akan menuntunku pulang?",
+  "Apakah kamu melihat masa depanmu bersamaku?",
+  "Apakah kamu merasa cintaku tulus dan dalam?",
+  "Apakah kamu takut kehilanganku?",
+  "Kalau dunia menentang kita, apakah kamu masih memilihku?",
+  "Apakah kamu merasa kita tumbuh bersama, bukan terpaksa?",
+  "Kalau cinta butuh waktu, apakah kamu mau menunggu?",
+  "Apakah kamu merasa aku mengerti diam-mu?",
+  "Kalau aku rapuh, apakah kamu masih mau menggenggamku?",
+  "Apakah kamu mau mencintaiku tanpa alasan?",
+  "Apakah kamu percaya cinta sejati tidak perlu banyak kata?",
+  "Kalau suatu hari aku pergi, apakah kamu akan mencariku?",
+  "Apakah kamu percaya bahwa kita akan selalu kembali satu sama lain?"
+];
+
+let current = 0;
+
+const questionEl = document.getElementById("question");
+const reasonEl = document.getElementById("reason");
+const nextBtn = document.getElementById("next");
+const resultBox = document.getElementById("result-box");
+const questionBox = document.getElementById("question-box");
+
+function showQuestion() {
+  questionEl.textContent = questions[current];
+  reasonEl.value = "";
+}
+
+function answer(choice) {
+  reasonEl.style.display = "block";
+  nextBtn.style.display = "inline-block";
+}
+
+function nextQuestion() {
+  current++;
+  if (current < questions.length) {
+    showQuestion();
+    nextBtn.style.display = "none";
+    reasonEl.style.display = "none";
+  } else {
+    questionBox.classList.add("hidden");
+    resultBox.classList.remove("hidden");
+  }
+}
+
+showQuestion();
